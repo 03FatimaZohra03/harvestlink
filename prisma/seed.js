@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { PrismaClient } from "../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 const REQUIRED_VARS = ["DATABASE_URL_UNPOOLED", "ADMIN_EMAIL", "ADMIN_PASSWORD"];
 
