@@ -1,45 +1,68 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
-  --color-sage: #87A878;
-  --color-sage-hover: #779768;
-  --color-sage-tint: rgba(135, 168, 120, 0.15);
-  --color-sage-tint-text: #5C7C4E;
+  /* Colors — Modern Countryside palette */
+  --color-cream: #F6F1E7;
+  --color-olive: #435B3D;
+  --color-olive-hover: #3A4F34;
+  --color-olive-tint: rgba(67, 91, 61, 0.12);
+  --color-olive-tint-text: #435B3D;
 
-  --color-terracotta: #C97C55;
-  --color-terracotta-tint: rgba(201, 124, 85, 0.12);
-  --color-terracotta-tint-text: #A45934;
+  --color-gold: #D9AD50;
+  --color-gold-tint: rgba(217, 173, 80, 0.18);
+  --color-gold-tint-text: #8B6B1F;
 
-  --color-ivory: #F5F1E8;
-  --color-surface: #FFFFFF;
-  --color-surface-container: #F7F3EA;
-  --color-surface-container-high: #ECE8DF;
+  --color-terracotta: #B96F52;
+  --color-terracotta-tint: rgba(185, 111, 82, 0.14);
+  --color-terracotta-tint-text: #8B4F3A;
 
-  --color-border-ghost: #E8E2D5;
-  --color-charcoal: #2A2A2A;
-  --color-muted: #6B6B6B;
+  --color-warm-white: #FFFEFA;
+  --color-surface-container: #F0E9D8;
+  --color-surface-container-high: #E8DFCC;
 
-  --color-error: #BA1A1A;
+  --color-border-beige: #E8DFCC;
+  --color-earth-brown: #40372E;
+  --color-muted: #7A6E62;
 
-  /* Typography - Inter (loaded via next/font in app/layout.js) */
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --color-error: #B33A3A;
 
-  /* Border radius (extend defaults) */
+  /* Legacy aliases — pages still reference these utility classes directly.
+     They point at the new palette so no page needs editing. Delete after the
+     page-by-page cleanup lands. */
+  --color-sage: #435B3D;
+  --color-sage-hover: #3A4F34;
+  --color-sage-tint: rgba(67, 91, 61, 0.12);
+  --color-sage-tint-text: #435B3D;
+  --color-ivory: #F6F1E7;
+  --color-surface: #FFFEFA;
+  --color-border-ghost: #E8DFCC;
+  --color-charcoal: #40372E;
+
+  /* Typography */
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+
+  /* Border radius */
   --radius-card: 1rem;
 
-  /* Custom shadows */
-  --shadow-card: 0 4px 16px -2px rgba(42, 42, 42, 0.05), 0 2px 6px -1px rgba(42, 42, 42, 0.03);
-  --shadow-card-hover: 0 8px 24px -4px rgba(42, 42, 42, 0.08);
+  /* Custom shadows — softer and warmer */
+  --shadow-card: 0 4px 16px -2px rgba(64, 55, 46, 0.06), 0 2px 6px -1px rgba(64, 55, 46, 0.04);
+  --shadow-card-hover: 0 8px 24px -4px rgba(64, 55, 46, 0.10);
 }
 
 /* Base body styles */
 body {
-  background-color: var(--color-ivory);
-  color: var(--color-charcoal);
+  background-color: var(--color-cream);
+  color: var(--color-earth-brown);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings use Fraunces serif */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
 }
 
 /* Material Symbols base */
@@ -52,8 +75,8 @@ body {
 @layer components {
   /* Card */
   .hl-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border-ghost);
+    background-color: var(--color-warm-white);
+    border: 1px solid var(--color-border-beige);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
     transition: box-shadow 0.2s ease, transform 0.2s ease;
@@ -65,8 +88,9 @@ body {
 
   /* Buttons */
   .hl-btn-primary {
-    background-color: var(--color-sage);
-    color: #FFFFFF;
+    background-color: var(--color-olive);
+    color: var(--color-warm-white);
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: 14px;
     padding: 0.625rem 1.25rem;
@@ -74,7 +98,7 @@ body {
     transition: background-color 0.15s ease;
   }
   .hl-btn-primary:hover {
-    background-color: var(--color-sage-hover);
+    background-color: var(--color-olive-hover);
   }
   .hl-btn-primary:disabled {
     opacity: 0.5;
@@ -83,7 +107,8 @@ body {
 
   .hl-btn-urgent {
     background-color: var(--color-terracotta);
-    color: #FFFFFF;
+    color: var(--color-warm-white);
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: 14px;
     padding: 0.625rem 1.25rem;
@@ -91,13 +116,14 @@ body {
     transition: background-color 0.15s ease;
   }
   .hl-btn-urgent:hover {
-    background-color: #B56B45;
+    background-color: #A05C42;
   }
 
   .hl-btn-ghost {
-    background-color: var(--color-surface);
-    color: var(--color-charcoal);
-    border: 1px solid var(--color-border-ghost);
+    background-color: var(--color-warm-white);
+    color: var(--color-earth-brown);
+    border: 1px solid var(--color-border-beige);
+    font-family: var(--font-sans);
     font-weight: 500;
     font-size: 14px;
     padding: 0.625rem 1.25rem;
@@ -105,24 +131,25 @@ body {
     transition: background-color 0.15s ease;
   }
   .hl-btn-ghost:hover {
-    background-color: var(--color-ivory);
+    background-color: var(--color-cream);
   }
 
   /* Inputs */
   .hl-input {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border-ghost);
+    background-color: var(--color-warm-white);
+    border: 1px solid var(--color-border-beige);
     border-radius: 0.5rem;
     padding: 0.5rem 0.75rem;
-    color: var(--color-charcoal);
+    color: var(--color-earth-brown);
+    font-family: var(--font-sans);
     font-size: 15px;
     width: 100%;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .hl-input:focus {
     outline: none;
-    border-color: var(--color-sage);
-    box-shadow: 0 0 0 2px var(--color-sage-tint);
+    border-color: var(--color-olive);
+    box-shadow: 0 0 0 2px var(--color-olive-tint);
   }
 
   /* Pills / badges */
@@ -135,28 +162,40 @@ body {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.03em;
+    font-family: var(--font-sans);
   }
-  .hl-pill-sage {
-    background-color: var(--color-sage-tint);
-    color: var(--color-sage-tint-text);
+  .hl-pill-olive {
+    background-color: var(--color-olive-tint);
+    color: var(--color-olive-tint-text);
   }
   .hl-pill-terracotta {
     background-color: var(--color-terracotta-tint);
     color: var(--color-terracotta-tint-text);
+  }
+  .hl-pill-gold {
+    background-color: var(--color-gold-tint);
+    color: var(--color-gold-tint-text);
   }
   .hl-pill-gray {
     background-color: var(--color-surface-container-high);
     color: var(--color-muted);
   }
 
-  /* Status badge colors */
-  .hl-status-available { background-color: var(--color-sage-tint); color: var(--color-sage-tint-text); }
-  .hl-status-reserved { background-color: rgba(234, 179, 8, 0.15); color: #92732F; }
-  .hl-status-sold { background-color: rgba(59, 130, 246, 0.15); color: #2563EB; }
+  /* Legacy pill-sage alias (pages still reference it) */
+  .hl-pill-sage {
+    background-color: var(--color-olive-tint);
+    color: var(--color-olive-tint-text);
+  }
+
+  /* Status badge colors — statuses are built dynamically at runtime
+     (hl-status-${status.toLowerCase()}), so these must stay static CSS. */
+  .hl-status-available { background-color: var(--color-olive-tint); color: var(--color-olive-tint-text); }
+  .hl-status-reserved { background-color: var(--color-gold-tint); color: var(--color-gold-tint-text); }
+  .hl-status-sold { background-color: var(--color-olive); color: var(--color-warm-white); }
   .hl-status-expired { background-color: var(--color-surface-container-high); color: var(--color-muted); }
-  .hl-status-pending { background-color: rgba(234, 179, 8, 0.15); color: #92732F; }
-  .hl-status-accepted { background-color: var(--color-sage-tint); color: var(--color-sage-tint-text); }
-  .hl-status-rejected { background-color: rgba(220, 38, 38, 0.15); color: var(--color-error); }
+  .hl-status-pending { background-color: var(--color-gold-tint); color: var(--color-gold-tint-text); }
+  .hl-status-accepted { background-color: var(--color-olive-tint); color: var(--color-olive-tint-text); }
+  .hl-status-rejected { background-color: var(--color-terracotta-tint); color: var(--color-terracotta-tint-text); }
   .hl-status-cancelled { background-color: var(--color-surface-container-high); color: var(--color-muted); }
-  .hl-status-completed { background-color: rgba(59, 130, 246, 0.15); color: #2563EB; }
+  .hl-status-completed { background-color: var(--color-gold-tint); color: var(--color-gold-tint-text); }
 }
