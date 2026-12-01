@@ -19,6 +19,7 @@ type Listing = {
   harvestDate?: string | null;
   availableUntil: string;
   pickupNotes?: string | null;
+  imageUrls?: string[];
 };
 
 export default function EditProducePage() {
@@ -58,6 +59,7 @@ export default function EditProducePage() {
       harvestDate: formData.get("harvestDate") ? new Date(formData.get("harvestDate") as string).toISOString() : "",
       availableUntil: new Date(formData.get("availableUntil") as string).toISOString(),
       pickupNotes: formData.get("pickupNotes") || undefined,
+      imageUrls: formData.get("imageUrl") ? [formData.get("imageUrl") as string] : [],
     };
     const res = await fetch(`/api/dashboard/seller/produce/${params.id}`, {
       method: "PATCH",
@@ -112,6 +114,17 @@ export default function EditProducePage() {
           <input name="availableUntil" type="datetime-local" required defaultValue={toLocalInput(listing.availableUntil)} className="hl-input" />
         </div>
         <textarea name="pickupNotes" defaultValue={listing.pickupNotes || ""} className="hl-input" rows={2} placeholder="Pickup notes" />
+        <div>
+          <label className="block text-sm font-medium mb-1">Image URL (optional)</label>
+          <input
+            name="imageUrl"
+            type="url"
+            className="hl-input"
+            defaultValue={listing.imageUrls && listing.imageUrls[0] ? listing.imageUrls[0] : ""}
+            placeholder="https://example.com/photo.jpg — leave blank for auto-assigned photo"
+          />
+          <p className="text-xs text-muted mt-1">If you have a photo of your produce, paste the URL here. Otherwise, we'll auto-assign a photo based on the produce name.</p>
+        </div>
         <div className="flex gap-3">
           <button type="submit" disabled={submitting} className="hl-btn-primary">
             {submitting ? "Saving…" : "Save Changes"}

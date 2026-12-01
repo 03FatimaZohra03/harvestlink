@@ -37,6 +37,7 @@ export default function AddProducePage() {
       harvestDate: formData.get("harvestDate") ? new Date(formData.get("harvestDate") as string).toISOString() : "",
       availableUntil: new Date(formData.get("availableUntil") as string).toISOString(),
       pickupNotes: formData.get("pickupNotes") || undefined,
+      imageUrls: formData.get("imageUrl") ? [formData.get("imageUrl") as string] : [],
     };
     const res = await fetch("/api/dashboard/seller/produce", {
       method: "POST",
@@ -119,6 +120,16 @@ export default function AddProducePage() {
         <div>
           <label className="block text-sm font-medium mb-1 text-charcoal">Pickup notes</label>
           <textarea name="pickupNotes" maxLength={500} className="hl-input" rows={2} placeholder="e.g. Bring your own crates" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Image URL (optional)</label>
+          <input
+            name="imageUrl"
+            type="url"
+            className="hl-input"
+            placeholder="https://example.com/photo.jpg — leave blank for auto-assigned photo"
+          />
+          <p className="text-xs text-muted mt-1">If you have a photo of your produce, paste the URL here. Otherwise, we'll auto-assign a photo based on the produce name.</p>
         </div>
         <div className="flex gap-3">
           <button type="submit" disabled={submitting} className="hl-btn-primary">
